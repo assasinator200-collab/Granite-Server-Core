@@ -1,29 +1,44 @@
 # Granite Server Core
 
-Базовое серверное ядро MineWorld для Windows x64. Granite 1.8 поддерживает Alpha 13, протокол 22.
+**Granite 1.9** · MineWorld Alpha 14 — Echoes of the Wild · Windows x64
 
-**[Скачать GSC.v1.8.zip](https://github.com/assasinator200-collab/Granite-Server-Core/releases/download/v1.8/GSC.v1.8.zip)** · [Описание релиза](https://github.com/assasinator200-collab/Granite-Server-Core/releases/tag/v1.8) · [Все версии](https://github.com/assasinator200-collab/Granite-Server-Core/releases)
+[**Скачать GSC.v1.9.zip**](https://github.com/assasinator200-collab/Granite-Server-Core/releases/download/v1.9/GSC.v1.9.zip) · [Описание выпуска](https://github.com/assasinator200-collab/Granite-Server-Core/releases/tag/v1.9) · [Все версии](https://github.com/assasinator200-collab/Granite-Server-Core/releases) · [EmberHost](https://emberhost.saldecraft.ru/)
 
-## Возможности
+Игровой протокол: 23
+Клиенты MineWorld: Alpha 14
 
-Выделенный сервер MineWorld с управлением игровым режимом, списком игроков, белым списком, показателями TPS и сохранением мира. Granite подходит для сервера со встроенными командами. Если нужны серверные плагины, используйте [Ember](https://github.com/assasinator200-collab/Ember-Server-Core).
+Granite запускает выделенный сервер с готовыми командами, белым списком, управлением игроками и сохранением мира. Для разработки и загрузки серверных плагинов используйте [Ember](https://github.com/assasinator200-collab/Ember-Server-Core/releases/tag/v1.9).
 
-## Совместимость и установка
+## Установка и обновление
 
-Granite 1.8 · MineWorld Alpha 13 для Windows и Android · игровой протокол **22**.
+1. Для обновления выполните `save` и `stop`. Дождитесь остановки сервера и сделайте копию всей папки, включая мир, данные игроков и настройки.
+2. Распакуйте `GSC.v1.9.zip`. Файлы `Granite.exe` и `Granite.pck` должны находиться рядом и относиться к одному выпуску.
+3. Откройте `Start.cmd` для локального управления. Для запуска без окна используйте `Granite.exe --headless -- --autostart`.
+4. Подключитесь из [MineWorld для Windows](https://github.com/assasinator200-collab/MineWorld/releases/tag/v14) или [MineWorld для Android](https://github.com/assasinator200-collab/MineWorld-Mobile/releases/tag/v14). Для этой версии требуются клиент Alpha 14 и ядро 1.9.
 
-1. Распакуйте архив целиком на Windows x64.
-2. Запустите `Granite.exe` или `Start.cmd` для локального управления. Для запуска без окна используйте `Granite.exe --headless -- --autostart`.
-3. При обновлении остановите сервер, замените EXE и PCK и снова запустите сервер. Сохраните миры и конфигурацию.
+## Что изменилось в 1.9
+
+- Для новых обычных миров доступны кедровый лес и светящиеся пещеры. У ранее созданных миров сохраняется прежний генератор.
+- Сервер хранит состояние кострищ, сумок и ящиков, рост детёнышей и владельца приручённого волка.
+- Несколько игроков могут одновременно работать с разными ячейками одного сундука. При конфликте одной ячейки сервер подтверждает одну операцию.
+- Исправили потерю последнего переноса вещей при остановке, зависание при несовпадении версии и задержки команд из панели.
+- Игроки могут пользоваться [MineWorld Sound Studio](https://github.com/assasinator200-collab/MineWorld/blob/main/ALPHA_14.md#mineworld-sound-studio) локально. Голосовые записи серверу не передаются.
 
 ## Консоль и хостинг
 
-Команды консоли вводятся без `/`: `help`, `list`, `tps`, `whitelist list`, `say Привет!`, `save`. Для интеграции доступны stdin, каталог `console/inbox` и файл состояния `status.json`. [Панель EmberHost](https://emberhost.saldecraft.ru/)
+| Команда | Что проверить |
+| --- | --- |
+| `list` | Число игроков и их ники |
+| `tps` | Текущая скорость работы сервера при цели 20 тиков в секунду |
+| `say Привет!` | Сообщение появится в игровом чате |
+| `whitelist list` | Состояние белого списка и его участники |
+| `help` | Доступные команды |
+| `save` и `stop` | Ручное сохранение и штатная остановка |
 
-## Проекты MineWorld
+Панель читает `status.json` в рабочей папке сервера. В нём есть `running`, `timestamp`, `online`, `players`, `max_players`, `tps`, `whitelist`, `protocol` и `game_version`. Для передачи команды используйте стандартный ввод или файл в `console/inbox`. Запишите команду в UTF-8 во временный файл, затем переименуйте его в уникальный файл с расширением `.cmd`. Ответ смотрите в `logs/latest.log`.
 
-[Игра для Windows](https://github.com/assasinator200-collab/MineWorld) · [Лаунчер](https://github.com/assasinator200-collab/MineWorld-Launcher) · [Android](https://github.com/assasinator200-collab/MineWorld-Mobile) · [Granite](https://github.com/assasinator200-collab/Granite-Server-Core) · [Ember](https://github.com/assasinator200-collab/Ember-Server-Core)
+Вход с локальным ником не подтверждает личность игрока. Для общедоступного сервера предусмотрите отдельную проверку доступа. Не публикуйте папку консоли и файлы настроек.
 
 ## Обратная связь
 
-[Сообщить об ошибке](https://github.com/assasinator200-collab/Granite-Server-Core/issues). Укажите версию, платформу и шаги воспроизведения. Если есть журнал или скриншот, приложите его.
+[Сообщить об ошибке](https://github.com/assasinator200-collab/Granite-Server-Core/issues). Укажите версии клиента и ядра, способ запуска и шаги для повторения. Перед отправкой удалите из журнала адреса игроков и реквизиты подключения.
